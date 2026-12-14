@@ -60,6 +60,8 @@
             box-shadow: 0 2px 4px rgba(0,0,0,0.05);
         }
 
+        #searchInput:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
         #searchInput:focus {
             border-color: var(--primary);
             box-shadow: 0 0 0 2px rgba(26,115,232,0.2);
@@ -188,7 +190,7 @@
     </div>
     {% endif %}
     <div class="search-container">
-        <input type="text" id="searchInput" placeholder="Search by name or city..." onkeyup="filterCases()">
+        <input type="search" id="searchInput" aria-label="Search cases by name or city" placeholder="Search by name or city…" onkeyup="filterCases()">
     </div>
 
     <div id="noResults">
