@@ -327,7 +327,7 @@ def add_match_to_db(case_id, sighting_id, confidence, similarity=None, likelihoo
         conn.commit()
 
 def create_map():
-    m = folium.Map(location=[22.9734, 78.6569], zoom_start=5, tiles="CartoDB positron")
+    m = folium.Map(location=[22.9734, 78.6569], zoom_start=5, tiles="OpenStreetMap")
     data = get_case_counts_by_city()
     for city, counts in data.items():
         # Coordinates are stored on the case at registration; no geocoding on dashboard loads.

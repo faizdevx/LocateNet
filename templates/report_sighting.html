@@ -1,15 +1,19 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Report a Sighting - LocateNet</title>
     <style>
-        body { font-family: sans-serif; margin: 40px; line-height: 1.6; background-color: #f4f7f6; }
+        body { font-family: sans-serif; margin: 24px 16px; line-height: 1.6; background-color: #f4f7f6; }
         .form-group { margin-bottom: 15px; }
         .hidden { display: none; }
         .container { max-width: 500px; margin: auto; border: 1px solid #ddd; padding: 20px; border-radius: 8px; background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
-        button { background: #007bff; color: white; border: none; padding: 12px 20px; cursor: pointer; border-radius: 4px; width: 100%; font-size: 16px; }
+        button { background: #0b5ed7; color: white; border: none; padding: 12px 20px; cursor: pointer; border-radius: 4px; width: 100%; font-size: 16px; }
         button:hover { background: #0056b3; }
-        input[type="text"], input[type="email"], textarea { padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        fieldset { border: 0; padding: 0; margin: 0 0 15px; }
+        legend { font-weight: bold; padding: 0; }
+        input[type="text"], input[type="tel"], input[type="email"], textarea { font-size: 16px;  padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
         
         /* Alert Styling */
         .alert { padding: 15px; margin-bottom: 20px; border-radius: 4px; }
@@ -20,7 +24,9 @@
             border: 2px solid #85144b; 
             font-weight: bold; 
             text-align: center;
-            animation: pulse 2s infinite;
+        }
+        @media (prefers-reduced-motion: no-preference) {
+            .alert-hotspot { animation: pulse 2s 2; }
         }
         @keyframes pulse {
             0% { transform: scale(1); }
@@ -53,40 +59,45 @@
 
         <form method="POST" enctype="multipart/form-data">
 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-            <div class="form-group">
-                <label><strong>Upload Type:</strong></label><br>
-                <input type="radio" name="upload_type" value="image" checked onclick="toggleUpload('image')"> Image
-                <input type="radio" name="upload_type" value="video" onclick="toggleUpload('video')"> Video
-            </div>
+            <fieldset>
+                <legend>Upload type</legend>
+                <label><input type="radio" name="upload_type" value="image" checked onclick="toggleUpload('image')"> Image</label>
+                <label><input type="radio" name="upload_type" value="video" onclick="toggleUpload('video')"> Video</label>
+            </fieldset>
 
             <div id="image_input" class="form-group">
-                <label>Upload Image:</label><br>
-                <input type="file" name="image" accept="image/*" capture="camera">
+                <label for="f-image">Photo</label><br>
+                <input type="file" id="f-image" name="image" accept="image/*" capture="camera">
             </div>
 
             <div id="video_input" class="form-group hidden">
-                <label>Upload Video:</label><br>
-                <input type="file" name="video" accept="video/*">
+                <label for="f-video">Video</label><br>
+                <input type="file" id="f-video" name="video" accept="video/*">
             </div>
 
             <div class="form-group">
-                <input type="text" name="name" placeholder="Your Name" style="width:100%" required>
+                <label for="f-name">Your name</label>
+                <input type="text" id="f-name" name="name" autocomplete="name" style="width:100%" required>
             </div>
 
             <div class="form-group">
-                <input type="text" name="mobile" placeholder="Mobile Number (10 digits)" style="width:100%" required>
+                <label for="f-mobile">Mobile number (10 digits)</label>
+                <input type="tel" id="f-mobile" name="mobile" inputmode="numeric" autocomplete="tel-national" placeholder="9876543210" style="width:100%" required>
             </div>
 
             <div class="form-group">
-                <input type="email" name="email" placeholder="Email (Optional)" style="width:100%">
+                <label for="f-email">Email (optional)</label>
+                <input type="email" id="f-email" name="email" autocomplete="email" placeholder="name@example.com" style="width:100%">
             </div>
 
             <div class="form-group">
-                <input type="text" name="location" placeholder="Location where person was seen" style="width:100%" required>
+                <label for="f-location">Where you saw the person</label>
+                <input type="text" id="f-location" name="location" placeholder="Civil Lines, near the bus stand" style="width:100%" required>
             </div>
 
             <div class="form-group">
-                <textarea name="birth_marks" placeholder="Birth Marks / Identifying Features" style="width:100%; height:60px;"></textarea>
+                <label for="f-marks">Birth marks or identifying features (optional)</label>
+                <textarea id="f-marks" name="birth_marks" style="width:100%; height:60px;"></textarea>
             </div>
 
             <button type="submit">Submit Sighting</button>
